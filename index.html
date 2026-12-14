@@ -1,0 +1,131 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Rescata la Navidad</title>
+<meta name="claude:search" content="Escape room navideño en español para alumnos de secundaria. Cada alumno resuelve veinte candados de tecnología, tradiciones navideñas y lógica contra reloj. Juego de escape individual para tablets y pizarrón digital.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;900&family=Space+Mono:wght@700&display=swap">
+<style>
+/* una guirnalda de 20 focos marca el avance; una tarjeta por candado */
+:root{--noche:#0e1f33;--hielo:#f2f7fb;--tinta:#14263a;--rojo:#c62f3b;--oro:#ffc94a;--pino:#1f7a55;color-scheme:dark}
+body{background:radial-gradient(circle at 50% 0,#1b3a5c,var(--noche) 70%) fixed,var(--noche);color:var(--hielo);font-family:Nunito,system-ui,sans-serif;font-size:20px;line-height:1.5}
+main{max-width:760px;margin:0 auto;padding-block:24px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-family:'Mountains of Christmas',cursive;font-size:clamp(2.4rem,8vw,4rem);line-height:1.05;margin:0 0 8px;text-align:center;color:var(--oro)}
+h2{font-family:'Mountains of Christmas',cursive;font-size:2rem;margin:0 0 8px;color:var(--rojo)}
+.luces{display:flex;justify-content:space-evenly;border-top:3px solid #52708f;margin:20px 0}
+.luces i{width:min(24px,3.5vw);aspect-ratio:3/4;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:#3a526c;margin-top:4px}
+.luces i.on{background:var(--oro);box-shadow:0 0 22px 6px #ffc94a99}
+.barra{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:700}
+#reloj{font-family:'Space Mono',monospace;font-size:1.6rem}
+.carta{background:var(--hielo);color:var(--tinta);border-radius:14px;padding:clamp(18px,4vw,32px);margin-top:12px;border-top:12px solid var(--rojo)}
+.codigo{font-family:'Space Mono',monospace;font-size:clamp(1.3rem,5vw,2rem);background:var(--tinta);color:var(--oro);padding:14px;border-radius:8px;text-align:center;letter-spacing:.08em;overflow-wrap:anywhere}
+input,select,button{font:inherit;border-radius:10px;padding:12px 16px}
+input,select{border:2px solid #7d93aa;background:#fff;color:var(--tinta);min-width:0}
+button{border:0;background:var(--pino);color:#fff;font-weight:900;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+#pista{background:#fff0c2;border-radius:8px;padding:10px 14px;margin-top:12px}
+button.sec{background:transparent;color:var(--tinta);border:2px solid var(--tinta)}
+:focus-visible{outline:4px solid var(--oro);outline-offset:2px}
+.fila{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.fila input{flex:1 1 180px}
+#msg{font-weight:900;min-height:1.5em;color:var(--rojo);margin:10px 0 0}
+table{color:var(--tinta);border-collapse:collapse;margin:12px auto;text-align:center}
+td,th{width:clamp(40px,11vw,56px);height:clamp(40px,11vw,56px);border:2px solid #7d93aa;font-size:1.4rem}
+th{border:0;font-family:'Space Mono',monospace;font-size:1rem}
+.abc{font:700 .85rem 'Space Mono',monospace;display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.abc span{border:1px solid #7d93aa;border-radius:4px;padding:2px 6px}
+.shake{animation:s .4s}@keyframes s{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+@media (prefers-reduced-motion:reduce){.shake{animation:none}}
+</style>
+<main>
+<h1>Rescata la Navidad</h1>
+<div class="luces" id="luces" aria-label="Avance"></div>
+<div class="barra" id="barra" hidden><span id="equipoTxt"></span><span id="reloj"></span></div>
+<section class="carta" id="carta"></section>
+</main>
+<script>
+const abc="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map((l,i)=>`<span>${l}=${i+1}</span>`).join("");
+const R=[
+{t:"el mensaje binario",h:`<p>Encuentra la palabra oculta.</p><p class="codigo">10010 00101 01110 01111</p><div class="abc">${abc}</div>`,r:["reno"]},
+{t:"letras numeradas",h:`<p>Encuentra la palabra oculta.</p><p class='codigo'>2 · 5 · 12 · 5 · 14</p>`,r:["belen"]},
+{t:"la piñata",h:`<p>La piñata navideña tradicional tiene forma de estrella. ¿Cuántos picos tiene?</p>`,r:["7","siete"]},
+{t:"cine con emojis",h:`<p>¿Qué película navideña es?</p><p class='codigo'>👦🏠🎄🦹🦹🪤</p>`,r:["mipobreangelito","solosencasa","homealone"]},
+{t:"el cifrado César",h:`<p>Encuentra la palabra oculta. Cada letra avanzó tantos lugares como Reyes Magos hay (abecedario sin Ñ).</p><p class="codigo">WULQHR</p><div class="abc">${abc}</div>`,r:["trineo"]},
+{t:"los Reyes Magos",h:`<p>Los Reyes Magos llevaron tres regalos: oro, incienso y...</p>`,r:["mirra"]},
+{t:"el duende copión",h:`<p>Un duende copió la lista de regalos con <b>Ctrl + C</b>. ¿Qué letra debe presionar junto con Ctrl para <b>pegarla</b>?</p>`,r:["v","ctrlv"]},
+{t:"la serie de Santa",h:`<p>¿Qué número sigue?</p><p class='codigo'>2, 3, 5, 9, 17, ?</p>`,r:["33"]},
+{t:"el villancico escondido",h:`<p>¿Qué villancico representan estos emojis?</p><p class='codigo'>🐟🐟🐟 👀 👶 🏞️</p>`,r:["lospecesenelrio","lospeces","pecesenelrio"]},
+{t:"las iniciales secretas",h:`<p>Encuentra la palabra oculta en tus respuestas.</p><ol><li>Los programas de una computadora, lo que no puedes tocar.</li><li>Programa que protege tu equipo de virus.</li><li>Programa que usas para visitar páginas web.</li><li>Periférico con teclas para escribir.</li><li>Serie ordenada de pasos para resolver un problema.</li></ol>`,r:["santa"]},
+{t:"la bebida revuelta",h:`<p>Encuentra la palabra oculta.</p><p class='codigo'>C H E N O P</p>`,r:["ponche"]},
+{t:"la nota del duende",h:`<p>Encuentra la palabra oculta.</p><p class='codigo'>Rápido Envuelven Grandes Adornos Los Ositos</p>`,r:["regalo"]},
+{t:"la serie de luces",h:`<p>Las luces del árbol siguen siempre este patrón:</p><p class='codigo'>🔴🟢🟡🔴🟢🟡🔴🟢🟡…</p><p>¿De qué color es el foco número <b>20</b>?</p>`,r:["verde","🟢"]},
+{t:"programa el trineo",h:`<p>El trineo 🛷 sale de la casilla <b>A1</b>. Sigue el programa y escribe la casilla donde termina (ejemplo: B3).</p><p class="codigo" style="text-align:left">repetir 2 veces {<br>&nbsp;&nbsp;subir 1<br>&nbsp;&nbsp;derecha 2<br>}<br>subir 2<br>izquierda 1</p><div id="mapa"></div>`,r:["d5"]},
+{t:"el mensaje al revés",h:`<p>El virus volteó el saludo de Santa. Escríbelo correctamente.</p><p class='codigo'>DADIVAN ZILEF</p>`,r:["feliznavidad"]},
+{t:"binario sin ayuda",h:`<p>Encuentra la palabra oculta. Esta vez no hay tabla.</p><p class='codigo'>01110 01001 00101 10110 00101</p>`,r:["nieve"]},
+{t:"la contraseña segura",h:`<p>Santa necesita una nueva contraseña. ¿Cuál es la más segura? Escribe la letra.</p><p><b>A)</b> santa123<br><b>B)</b> navidad<br><b>C)</b> R3n0!Luz#24<br><b>D)</b> 25121225</p>`,r:["c"]},
+{t:"patas y piernas",h:`<p>Santa viaja con sus <b>9 renos</b>. Contando las patas de los renos y las piernas de Santa, ¿cuántas hay en total?</p>`,r:["38","treintayocho"]},
+{t:"el calendario",h:`<p>Si el 14 de diciembre de 2026 es lunes, ¿qué día de la semana será Navidad?</p>`,r:["viernes"]},
+{t:"el código de los regalos",h:`<p>Descubre cuánto vale cada figura.</p><p class="codigo">🎄+🎄+🎄 = 15<br>🎁+🎄 = 12<br>⭐×🎄−🎁 = 8</p><p>El código de 3 cifras es <b>⭐ 🎄 🎁</b> en ese orden.</p>`,r:["357"]}
+];
+const R2=[
+{t:"el mensaje binario",h:`<p>Encuentra la palabra oculta.</p><p class='codigo'>10000 01001 01110 01111</p><div class="abc">${abc}</div>`,r:["pino"]},
+{t:"letras numeradas",h:`<p>Encuentra la palabra oculta.</p><p class='codigo'>1 · 14 · 7 · 5 · 12</p>`,r:["angel"]},
+{t:"las posadas",h:`<p>¿Cuántas posadas se celebran antes de Navidad?</p>`,r:["9","nueve"]},
+{t:"cine con emojis",h:`<p>¿Qué película navideña es?</p><p class='codigo'>💚😠🎄🎁🛷</p>`,r:["elgrinch","grinch"]},
+{t:"el cifrado César",h:`<p>Encuentra la palabra oculta. Cada letra avanzó tantos lugares como Reyes Magos hay (abecedario sin Ñ).</p><p class='codigo'>HVWUHOOD</p>`,r:["estrella"]},
+{t:"la nariz roja",h:`<p>¿Cómo se llama el reno de la nariz roja?</p>`,r:["rodolfo","rudolph"]},
+{t:"el duende distraído",h:`<p>Un duende borró por error la lista de regalos. ¿Qué letra debe presionar junto con Ctrl para <b>deshacer</b> el error?</p>`,r:["z","ctrlz"]},
+{t:"la serie de Santa",h:`<p>¿Qué número sigue?</p><p class='codigo'>3, 4, 7, 11, 18, ?</p>`,r:["29"]},
+{t:"el villancico escondido",h:`<p>¿Qué villancico representan estos emojis?</p><p class='codigo'>🔔🔔🛷❄️</p>`,r:["cascabel","jinglebells","navidadnavidad"]},
+{t:"las iniciales secretas",h:`<p>Encuentra la palabra oculta en tus respuestas.</p><ol><li>Computadora portátil, en inglés.</li><li>Memoria pequeña que se conecta a un puerto (3 letras).</li><li>Siglas en inglés del procesador.</li><li>Correo electrónico, en inglés.</li><li>Los programas de una computadora.</li></ol>`,r:["luces"]},
+{t:"la palabra revuelta",h:`<p>Encuentra la palabra oculta.</p><p class='codigo'>R O N U T R</p>`,r:["turron"]},
+{t:"la nota del duende",h:`<p>Encuentra la palabra oculta.</p><p class='codigo'>Elfos Sirven Frutas En Rojas Ánforas</p>`,r:["esfera"]},
+{t:"la serie de luces",h:`<p>Las luces del árbol siguen siempre este patrón:</p><p class='codigo'>🔵🔵🟡⚪🔵🔵🟡⚪…</p><p>¿De qué color es el foco número <b>27</b>?</p>`,r:["amarillo","🟡"]},
+{t:"programa el trineo",h:`<p>El trineo 🛷 sale de la casilla <b>A1</b>. ¿En qué casilla termina?</p><p class="codigo" style="text-align:left">repetir 3 veces {<br>&nbsp;&nbsp;subir 1<br>&nbsp;&nbsp;derecha 1<br>}<br>derecha 1<br>subir 1<br>izquierda 3</p><div id="mapa"></div>`,r:["b5"]},
+{t:"el mensaje al revés",h:`<p>El virus volteó el mensaje. Escríbelo correctamente.</p><p class='codigo'>ANEUBEHCON</p>`,r:["nochebuena"]},
+{t:"binario sin ayuda",h:`<p>Encuentra la palabra oculta. Esta vez no hay tabla.</p><p class='codigo'>10110 00101 01100 00001</p>`,r:["vela"]},
+{t:"la contraseña segura",h:`<p>¿Cuál contraseña es más segura? Escribe la letra.</p><p><b>A)</b> 12345678<br><b>B)</b> G@lleta_7Nv!q<br><b>C)</b> ponche2026<br><b>D)</b> contraseña</p>`,r:["b"]},
+{t:"el taller de regalos",h:`<p>12 duendes envuelven 7 regalos cada uno. Después se rompen 5. ¿Cuántos regalos quedan en buen estado?</p>`,r:["79"]},
+{t:"el calendario",h:`<p>Si el 14 de diciembre de 2026 es lunes, ¿qué día de la semana será el 31 de diciembre?</p>`,r:["jueves"]},
+{t:"el código de los regalos",h:`<p>Descubre cuánto vale cada figura.</p><p class='codigo'>⭐+⭐ = 8<br>🔔×⭐ = 24<br>🎅−🔔 = 3</p><p>El código de 3 cifras es <b>🎅 ⭐ 🔔</b> en ese orden.</p>`,r:["946"]}
+];
+// cada partida: un acertijo de cada pareja, en orden al azar; el código final va al último
+const P1=["En 5 bits las posiciones valen 16, 8, 4, 2 y 1. Suma las que tengan un 1.", "Cada número es la posición de una letra en el abecedario.", "Cada pico representa un pecado capital.", "Un niño se queda solo en casa y pone trampas a dos ladrones.", "Retrocede 3 lugares. La W se convierte en T.", "Empieza con M y tiene 5 letras.", "Es la tecla que está junto a la C.", "Fíjate en cuánto aumenta cada vez: 1, 2, 4…", "En la canción, beben y beben y vuelven a beber.", "La primera respuesta es «software» y la última empieza con «algo».", "Es una bebida caliente de las posadas.", "Mira la primera letra de cada palabra.", "El patrón se repite cada 3 focos. El foco 18 es amarillo.", "Lo que está entre llaves se hace dos veces seguidas.", "Lee de derecha a izquierda.", "Convierte cada grupo a número y luego a letra. El primero es 14.", "Busca mayúsculas, minúsculas, números y símbolos.", "Cada reno tiene 4 patas. No olvides a Santa.", "Avanza de 7 en 7 a partir del 14.", "Empieza por el árbol: tres árboles iguales suman 15."];
+const P2=["En 5 bits las posiciones valen 16, 8, 4, 2 y 1. Suma las que tengan un 1.", "Cada número es la posición de una letra en el abecedario.", "Empiezan el 16 de diciembre y terminan el 24.", "Es un personaje verde que quiere robarse la Navidad.", "Retrocede 3 lugares. La H se convierte en E.", "Empieza con R y guía el trineo en la niebla.", "Es la última letra del abecedario.", "Suma los dos números anteriores.", "Su nombre es el de un objeto que suena: «…, …, suena sin cesar».", "La primera respuesta es «laptop» y la segunda es «USB».", "Es un dulce navideño que se hace con almendras o cacahuates.", "Mira la primera letra de cada palabra.", "El patrón se repite cada 4 focos. El foco 24 es blanco.", "Lo que está entre llaves se hace tres veces seguidas.", "Lee de derecha a izquierda.", "Convierte cada grupo a número y luego a letra. El primero es 22.", "La más segura mezcla tipos de caracteres y no usa palabras completas.", "Primero multiplica y después resta.", "Del 14 puedes avanzar de 7 en 7 y luego contar los días que falten.", "Empieza por la estrella: dos estrellas iguales suman 8."];
+R.forEach((q,i)=>q.p=P1[i]);R2.forEach((q,i)=>q.p=P2[i]);
+function sortear(){const o=R.map((_,i)=>i),fin=o.pop();for(let i=o.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[o[i],o[j]]=[o[j],o[i]]}return[...o,fin].map(i=>[i,Math.random()<.5?0:1])}
+const $=id=>document.getElementById(id),K="rescate-v5";
+$("luces").innerHTML="<i></i>".repeat(R.length);
+let s={paso:-1,equipo:"",fin:0,min:30,pistas:0,usadas:[],ini:0,termino:0,juego:[]};
+try{s=Object.assign(s,JSON.parse(localStorage.getItem(K)))}catch(e){}
+const guardar=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}};
+const fmt=ms=>{const t=Math.max(0,Math.ceil(ms/1000));return String(t/60|0).padStart(2,"0")+":"+String(t%60).padStart(2,"0")};
+function mapa(){const o={A1:"🛷",B4:"🎁",D5:"🏠",E5:"🏠",C3:"⛄",E3:"🌲",B2:"🏠"};let h="<table>";for(let f=5;f>0;f--){h+=`<tr><th>${f}</th>`;for(const c of "ABCDE")h+=`<td>${o[c+f]||""}</td>`;h+="</tr>"}return h+"<tr><th></th>"+[..."ABCDE"].map(c=>`<th>${c}</th>`).join("")+"</tr></table>"}
+function pintar(){
+ [...$("luces").children].forEach((f,i)=>f.classList.toggle("on",i<s.paso));
+ const c=$("carta");$("barra").hidden=s.paso<0;
+ $("equipoTxt").textContent=s.equipo+" · candado "+Math.min(s.paso+1,R.length)+" de "+R.length;
+ if(s.paso<0){
+  c.innerHTML=`<h2>¡Alerta en el Polo Norte!</h2><p>Un virus atacó las computadoras de Santa y apagó las luces navideñas. Tienes <b>30 minutos</b> para abrir <b>20 candados</b>.</p><p>Cada candado abierto enciende un foco. Juegas solo y cada partida es diferente. En cada candado puedes pedir una pista después de 45 segundos.</p><form id="f"><div class="fila"><input id="nombre" placeholder="Tu nombre" maxlength="24" required><button>Comenzar rescate</button></div></form>`;
+  $("f").onsubmit=e=>{e.preventDefault();s.equipo=$("nombre").value.trim()||"Jugador";s.min=30;s.juego=sortear();s.desde=Date.now();s.ini=Date.now();s.fin=s.ini+s.min*60000;s.paso=0;guardar();pintar();tic()};return}
+ if(s.paso>=R.length){
+  c.innerHTML=`<h2>🎄 ¡Navidad rescatada!</h2><p><b></b>, abriste los 20 candados en <b>${fmt(s.termino-s.ini)}</b> usando ${s.pistas} pista(s).</p><p class="codigo">¡FELIZ NAVIDAD!</p><p>Levanta la mano y muestra esta pantalla a tu maestro.</p><div class="fila"><button class="sec" id="otra">Nueva partida</button></div>`;
+  c.querySelector("b").textContent=s.equipo;reiniciar();return}
+ if(Date.now()>=s.fin){
+  c.innerHTML=`<h2>Se acabó el tiempo</h2><p>Abriste ${s.paso} de 20 candados.</p><div class="fila"><button id="otra">Intentar de nuevo</button></div>`;reiniciar();return}
+ const [n,v]=s.juego[s.paso],q=(v?R2:R)[n];
+ c.innerHTML=`<h2>Candado ${s.paso+1} de ${R.length}: ${q.t}</h2>${q.h}<form id="f"><div class="fila"><input id="resp" aria-label="Respuesta" placeholder="Respuesta" autocomplete="off" autocapitalize="characters"><button>Abrir candado</button><button type="button" class="sec" id="ayuda" disabled></button></div></form><p id="msg" role="status"></p><div id="pista" hidden></div>`;
+ if($("mapa"))$("mapa").innerHTML=mapa();
+ const ver=()=>{$("pista").hidden=false;$("pista").textContent="Pista: "+q.p};
+ if(s.usadas.includes(s.paso))ver();
+ $("ayuda").onclick=()=>{if(!s.usadas.includes(s.paso)){s.usadas.push(s.paso);s.pistas++;guardar()}ver()};
+ espera();
+ $("f").onsubmit=e=>{e.preventDefault();const v=$("resp").value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f\s.,!¡+\-]/g,"");
+  if(q.r.includes(v)){s.paso++;s.desde=Date.now();if(s.paso===R.length)s.termino=Date.now();guardar();pintar();scrollTo(0,0)}
+  else{$("msg").textContent="El candado no abre. Revisa y prueba otra vez.";c.classList.remove("shake");void c.offsetWidth;c.classList.add("shake")}};
+}
+function espera(){const b=$("ayuda");if(!b)return;const f=Math.ceil((s.desde+45000-Date.now())/1000),lista=f<=0||s.usadas.includes(s.paso);b.disabled=!lista;b.textContent=lista?"Pedir pista":"Pista en "+f+" s"}
+function reiniciar(){$("otra").onclick=()=>{s={paso:-1,equipo:"",fin:0,min:30,pistas:0,usadas:[],ini:0,termino:0,juego:[]};guardar();pintar()}}
+let vencido=false;
+function tic(){if(s.paso<0)return;espera();const fin=s.paso>=R.length;$("reloj").textContent="⏱ "+fmt(s.fin-(fin?s.termino:Date.now()));
+ const v=!fin&&Date.now()>=s.fin;if(v&&!vencido)pintar();vencido=v}
+pintar();tic();setInterval(tic,500);
+</script>
+
+</body></html>
